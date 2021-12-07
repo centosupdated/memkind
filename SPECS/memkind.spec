@@ -1,9 +1,9 @@
-%global gittag0 v1.10.1
+%global gittag0 v1.11.0
 
 Name: memkind
 Summary: User Extensible Heap Manager
-Version: 1.10.1
-Release: 5%{?checkout}%{?dist}
+Version: 1.11.0
+Release: 1%{?checkout}%{?dist}
 License: BSD
 URL: http://memkind.github.io/memkind
 BuildRequires: make
@@ -14,8 +14,6 @@ BuildRequires: automake libtool numactl-devel systemd gcc gcc-c++ daxctl-devel
 ExclusiveArch: x86_64 ppc64 ppc64le s390x aarch64
 
 Source0: https://github.com/%{name}/%{name}/archive/%{gittag0}/%{name}-%{version}.tar.gz
-# Work around false positive Wuninitialized warning with gcc-11
-Patch0: memkind-gcc11.patch
 
 %description
 The memkind library is an user extensible heap manager built on top of
@@ -47,7 +45,6 @@ alpha release. Feedback on design or implementation is greatly appreciated.
 
 %prep
 %setup -q -a 0 -n %{name}-%{version}
-%patch0 -p1
 
 %build
 # It is required that we configure and build the jemalloc subdirectory
@@ -95,6 +92,9 @@ rm -f %{buildroot}/%{_docdir}/%{name}/VERSION
 %{_mandir}/man3/pmemallocator.3.*
 
 %changelog
+* Fri Oct 08 2021 Rafael Aquini <aquini@redhat.com> - 1.11.0-1
+- Update memkind source file to 1.11.0 upstream
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.10.1-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
